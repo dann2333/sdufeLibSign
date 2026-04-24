@@ -59,6 +59,7 @@ This repository now includes `.github/workflows/docker-image.yml`.
 
 - Pull requests build the image but do not push it.
 - Pushes to `main` or `master`, plus `v*` tags, build and push the image to GitHub Container Registry.
+- Published images include both `linux/amd64` and `linux/arm64` variants.
 - The published image name is `ghcr.io/<owner>/<repo>`.
 
 The workflow uses the repository `GITHUB_TOKEN`, so the repository needs permission to publish packages to GHCR.
