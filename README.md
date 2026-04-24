@@ -36,3 +36,29 @@ The page now includes a visible settings form.
 - `Backend API base URL`: point the frontend at another FastAPI server if you host the frontend separately.
 
 Both values are saved in browser local storage, so you do not need to open the console for normal changes.
+
+## Docker
+
+### Build the image
+
+```powershell
+docker build -t sdufe-lib-sign:local .
+```
+
+### Run the container
+
+```powershell
+docker run --rm -p 8000:8000 sdufe-lib-sign:local
+```
+
+Then open `http://127.0.0.1:8000`.
+
+### GitHub Actions image build
+
+This repository now includes `.github/workflows/docker-image.yml`.
+
+- Pull requests build the image but do not push it.
+- Pushes to `main` or `master`, plus `v*` tags, build and push the image to GitHub Container Registry.
+- The published image name is `ghcr.io/<owner>/<repo>`.
+
+The workflow uses the repository `GITHUB_TOKEN`, so the repository needs permission to publish packages to GHCR.

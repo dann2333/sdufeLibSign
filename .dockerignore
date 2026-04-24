@@ -1,0 +1,6 @@
+.git
+.github
+.playwright-mcp
+.venv
+__pycache__
+*.pyc
