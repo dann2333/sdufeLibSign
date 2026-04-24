@@ -1,0 +1,51 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - paragraph [ref=e5]: 山东财经大学图书馆
+      - heading "实时生成签到、暂离、签离二维码" [level=1] [ref=e6]
+      - paragraph [ref=e7]: 后端会从图书馆接口获取最新 data，前端再按不同 type 生成三种可扫码二维码。
+      - paragraph [ref=e8]: 后端会缓存 10 秒，减少高并发时对上游接口的重复请求。
+      - generic [ref=e9]:
+        - button "刷新二维码" [disabled] [ref=e10] [cursor=pointer]
+        - button "复制全部链接" [ref=e11] [cursor=pointer]
+      - paragraph [ref=e12]: 正在加载最新 token...
+    - generic [ref=e13]:
+      - generic [ref=e14]:
+        - article [ref=e15]:
+          - heading "签到" [level=2] [ref=e16]
+          - generic "签到二维码" [ref=e17]
+        - article [ref=e18]:
+          - heading "暂离" [level=2] [ref=e19]
+          - generic "暂离二维码" [ref=e20]
+        - article [ref=e21]:
+          - heading "签离" [level=2] [ref=e22]
+          - generic "签离二维码" [ref=e23]
+      - paragraph [ref=e24]: 最近更新：未加载
+  - generic [ref=e25]:
+    - article [ref=e26]:
+      - heading "当前 token" [level=2] [ref=e27]
+      - paragraph [ref=e28]: "-"
+    - article [ref=e29]:
+      - heading "生成的链接" [level=2] [ref=e30]
+      - generic [ref=e31]:
+        - generic [ref=e32]:
+          - paragraph [ref=e33]: 签到
+          - paragraph [ref=e34]: "-"
+        - generic [ref=e35]:
+          - paragraph [ref=e36]: 暂离
+          - paragraph [ref=e37]: "-"
+        - generic [ref=e38]:
+          - paragraph [ref=e39]: 签离
+          - paragraph [ref=e40]: "-"
+    - article [ref=e41]:
+      - heading "前端设置" [level=2] [ref=e42]
+      - generic [ref=e43]:
+        - generic [ref=e44]: 二维码链接模板
+        - textbox "二维码链接模板" [ref=e45]: "http://www.skalibrary.net/wx/scancheck?school=sdufe&type={type}&t={token}"
+        - paragraph [ref=e46]: "默认值：http://www.skalibrary.net/wx/scancheck?school=sdufe&type={type}&t={token}"
+        - generic [ref=e47]: 后端 API 地址
+        - textbox "后端 API 地址" [ref=e48]: http://127.0.0.1:8000
+        - paragraph [ref=e49]: 默认值：当前页面地址，或者本地文件模式下使用 http://127.0.0.1:8000。
+        - generic [ref=e50]:
+          - button "保存设置" [ref=e51] [cursor=pointer]
+          - button "恢复默认" [ref=e52] [cursor=pointer]

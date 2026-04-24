@@ -1,0 +1,31 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e5]:
+      - article [ref=e6]:
+        - generic [ref=e7]:
+          - paragraph [ref=e8]: TYPE 1
+          - heading "签到" [level=2] [ref=e9]
+        - generic "签到二维码" [ref=e10]
+      - article [ref=e11]:
+        - generic [ref=e12]:
+          - paragraph [ref=e13]: TYPE 2
+          - heading "暂离" [level=2] [ref=e14]
+        - generic "暂离二维码" [ref=e15]
+      - article [ref=e16]:
+        - generic [ref=e17]:
+          - paragraph [ref=e18]: TYPE 3
+          - heading "签离" [level=2] [ref=e19]
+        - generic "签离二维码" [ref=e20]
+    - generic [ref=e21]:
+      - paragraph [ref=e22]: 山东财经大学图书馆
+      - heading "扫码二维码" [level=1] [ref=e23]
+      - generic [ref=e24]:
+        - paragraph [ref=e25]: 当前 token：-
+        - paragraph [ref=e26]: 最近更新：未加载
+      - generic [ref=e27]:
+        - button "刷新二维码" [disabled] [ref=e28] [cursor=pointer]
+        - button "复制全部链接" [ref=e29] [cursor=pointer]
+      - paragraph [ref=e30]: 正在加载最新 token...
+  - article [ref=e32]:
+    - group [ref=e33]:
+      - generic "展开设置 +" [ref=e34] [cursor=pointer]

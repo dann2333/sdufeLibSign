@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>山财大图书馆扫码</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Source+Serif+4:wght@600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/styles.css">
+    <script defer src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+    <script defer src="/app.js"></script>
+</head>
+<body>
+    <main class="page-shell">
+        <section class="hero-card">
+            <div class="qr-board">
+                <div class="qr-stack">
+                    <article class="qr-panel">
+                        <div class="qr-header">
+                            <p class="qr-type-code">TYPE 1</p>
+                            <h2 class="qr-title">签到</h2>
+                        </div>
+                        <div id="qrcode-check-in" class="qr-frame" aria-label="签到二维码"></div>
+                    </article>
+                    <article class="qr-panel">
+                        <div class="qr-header">
+                            <p class="qr-type-code">TYPE 2</p>
+                            <h2 class="qr-title">暂离</h2>
+                        </div>
+                        <div id="qrcode-temporary-leave" class="qr-frame" aria-label="暂离二维码"></div>
+                    </article>
+                    <article class="qr-panel">
+                        <div class="qr-header">
+                            <p class="qr-type-code">TYPE 3</p>
+                            <h2 class="qr-title">签离</h2>
+                        </div>
+                        <div id="qrcode-sign-out" class="qr-frame" aria-label="签离二维码"></div>
+                    </article>
+                </div>
+            </div>
+
+            <div class="hero-copy">
+                <p class="eyebrow">山东财经大学图书馆</p>
+                <h1>扫码二维码</h1>
+                <div class="hero-meta">
+                    <p>当前 token：<span id="token" class="mono">-</span></p>
+                    <p>最近更新：<span id="updated-at">未加载</span></p>
+                </div>
+                <div class="actions">
+                    <button id="refresh-button" type="button">刷新二维码</button>
+                    <button id="copy-button" type="button" class="secondary">复制全部链接</button>
+                </div>
+                <p id="status" class="status">等待首次加载...</p>
+            </div>
+        </section>
+
+        <section class="detail-grid">
+            <article class="detail-card wide">
+                <details class="settings-accordion">
+                    <summary>展开设置</summary>
+                    <form id="settings-form" class="settings-form">
+                        <label class="field-label" for="target-template">二维码链接模板</label>
+                        <textarea id="target-template" class="field-input mono" rows="3" spellcheck="false"></textarea>
+                        <p class="field-help">必须包含 <span class="mono">{type}</span> 和 <span class="mono">{token}</span>。</p>
+
+                        <label class="field-label" for="backend-base-url">后端 API 地址</label>
+                        <input id="backend-base-url" class="field-input mono" type="url" spellcheck="false">
+                        <p class="field-help">留空时使用当前页面地址。</p>
+
+                        <div class="actions settings-actions">
+                            <button id="save-settings-button" type="submit">保存设置</button>
+                            <button id="reset-settings-button" type="button" class="secondary">恢复默认</button>
+                        </div>
+                    </form>
+                </details>
+            </article>
+        </section>
+    </main>
+</body>
+</html>

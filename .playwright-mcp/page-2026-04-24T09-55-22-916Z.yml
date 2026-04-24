@@ -1,0 +1,33 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - paragraph [ref=e5]: SDUFE Library Tool
+      - heading "Generate the current sign-in QR code from the live token." [level=1] [ref=e6]
+      - paragraph [ref=e7]: The backend fetches the latest data value from the library API, and the frontend turns it into a scannable QR code.
+      - paragraph [ref=e8]: The backend caches the upstream token for 10 seconds to reduce repeated requests.
+      - generic [ref=e9]:
+        - button "Refresh QR" [disabled] [ref=e10] [cursor=pointer]
+        - button "Copy URL" [ref=e11] [cursor=pointer]
+      - paragraph [ref=e12]: Loading latest token...
+    - generic [ref=e13]:
+      - generic "QR code preview" [ref=e14]
+      - paragraph [ref=e15]: "Updated: not loaded"
+  - generic [ref=e16]:
+    - article [ref=e17]:
+      - heading "Current token" [level=2] [ref=e18]
+      - paragraph [ref=e19]: "-"
+    - article [ref=e20]:
+      - heading "Generated URL" [level=2] [ref=e21]
+      - paragraph [ref=e22]: "-"
+    - article [ref=e23]:
+      - heading "Frontend settings" [level=2] [ref=e24]
+      - generic [ref=e25]:
+        - generic [ref=e26]: QR URL template
+        - textbox "QR URL template" [ref=e27]: "http://www.skalibrary.net/wx/scancheck?school=sdufe&type=1&t={token}"
+        - paragraph [ref=e28]: "Use {token} where the live token should be inserted."
+        - generic [ref=e29]: Backend API base URL
+        - textbox "Backend API base URL" [ref=e30]: http://127.0.0.1:8000
+        - paragraph [ref=e31]: Useful when the frontend is hosted separately from FastAPI.
+        - generic [ref=e32]:
+          - button "Save settings" [ref=e33] [cursor=pointer]
+          - button "Reset defaults" [ref=e34] [cursor=pointer]

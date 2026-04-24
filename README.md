@@ -1,0 +1,38 @@
+# SDUFE Library Sign QR
+
+This project is a small split frontend/backend app built with FastAPI.
+
+- The backend fetches the latest `data` token from `https://libst.sdufe.edu.cn/api.php/v3qrtime` using the required `Referer` and `User-Agent` headers.
+- The backend caches the upstream token for 10 seconds to reduce repeated requests when many users refresh at once.
+- The frontend uses that token to build three QR codes for `type=1` (`签到`), `type=2` (`暂离`), and `type=3` (`签离`).
+
+## Project structure
+
+- `backend/app/main.py`: FastAPI app and upstream proxy endpoint.
+- `frontend/`: static frontend assets.
+
+## Run locally
+
+1. Create and activate a virtual environment.
+2. Install dependencies:
+
+   ```powershell
+   pip install -r backend/requirements.txt
+   ```
+
+3. Start the app:
+
+   ```powershell
+   uvicorn backend.app.main:app --reload
+   ```
+
+4. Open `http://127.0.0.1:8000`.
+
+## Frontend settings
+
+The page now includes a visible settings form.
+
+- `QR URL template`: edit the URL directly in the page and use `{token}` plus `{type}` as placeholders.
+- `Backend API base URL`: point the frontend at another FastAPI server if you host the frontend separately.
+
+Both values are saved in browser local storage, so you do not need to open the console for normal changes.

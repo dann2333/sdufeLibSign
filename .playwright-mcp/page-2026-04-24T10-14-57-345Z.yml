@@ -1,0 +1,61 @@
+- main [ref=e2]:
+  - generic [ref=e3]:
+    - generic [ref=e4]:
+      - paragraph [ref=e5]: 山东财经大学图书馆
+      - heading "实时生成签到、暂离、签离二维码" [level=1] [ref=e6]
+      - paragraph [ref=e7]: 后端会从图书馆接口获取最新 data，前端再按不同 type 生成三种可扫码二维码。
+      - paragraph [ref=e8]: 后端会缓存 10 秒，减少高并发时对上游接口的重复请求。
+      - generic [ref=e9]:
+        - generic [ref=e10]: 10 秒缓存
+        - generic [ref=e11]: 3 种状态
+        - generic [ref=e12]: 前端可直接改模板
+      - generic [ref=e13]:
+        - button "刷新二维码" [disabled] [ref=e14] [cursor=pointer]
+        - button "复制全部链接" [ref=e15] [cursor=pointer]
+      - paragraph [ref=e16]: 正在加载最新 token...
+    - generic [ref=e17]:
+      - generic [ref=e18]:
+        - article [ref=e19]:
+          - paragraph [ref=e20]: TYPE 1
+          - heading "签到" [level=2] [ref=e21]
+          - paragraph [ref=e22]: 入馆签到使用
+          - generic "签到二维码" [ref=e23]
+        - article [ref=e24]:
+          - paragraph [ref=e25]: TYPE 2
+          - heading "暂离" [level=2] [ref=e26]
+          - paragraph [ref=e27]: 短暂离馆后返回
+          - generic "暂离二维码" [ref=e28]
+        - article [ref=e29]:
+          - paragraph [ref=e30]: TYPE 3
+          - heading "签离" [level=2] [ref=e31]
+          - paragraph [ref=e32]: 离馆结束使用
+          - generic "签离二维码" [ref=e33]
+      - paragraph [ref=e34]: 最近更新：未加载
+  - generic [ref=e35]:
+    - article [ref=e36]:
+      - heading "当前 token" [level=2] [ref=e37]
+      - paragraph [ref=e38]: "-"
+    - article [ref=e39]:
+      - heading "生成的链接" [level=2] [ref=e40]
+      - generic [ref=e41]:
+        - generic [ref=e42]:
+          - paragraph [ref=e43]: 签到
+          - paragraph [ref=e44]: "-"
+        - generic [ref=e45]:
+          - paragraph [ref=e46]: 暂离
+          - paragraph [ref=e47]: "-"
+        - generic [ref=e48]:
+          - paragraph [ref=e49]: 签离
+          - paragraph [ref=e50]: "-"
+    - article [ref=e51]:
+      - heading "前端设置" [level=2] [ref=e52]
+      - generic [ref=e53]:
+        - generic [ref=e54]: 二维码链接模板
+        - textbox "二维码链接模板" [ref=e55]: "http://www.skalibrary.net/wx/scancheck?school=sdufe&type={type}&t={token}"
+        - paragraph [ref=e56]: "默认值：http://www.skalibrary.net/wx/scancheck?school=sdufe&type={type}&t={token}"
+        - generic [ref=e57]: 后端 API 地址
+        - textbox "后端 API 地址" [ref=e58]: http://127.0.0.1:8000
+        - paragraph [ref=e59]: 默认值：当前页面地址，或者本地文件模式下使用 http://127.0.0.1:8000。
+        - generic [ref=e60]:
+          - button "保存设置" [ref=e61] [cursor=pointer]
+          - button "恢复默认" [ref=e62] [cursor=pointer]
